@@ -12,8 +12,8 @@ const (
 )
 
 const (
-	EXPANDED_DIR_ARROW_ICON  = "\ufc96" // ﲖ
-	COLLAPSED_DIR_ARROW_ICON = "\ufc94" // ﲔ
+	COLLAPSED_DIR_ARROW_ICON = "\uf101" // 
+	EXPANDED_DIR_ARROW_ICON  = "\uf107" // 
 )
 
 var nameIconMap = map[string]string{
