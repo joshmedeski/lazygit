@@ -79,13 +79,13 @@ func renderAux[T any](
 		return []string{prefix + renderLine(node, depth)}
 	}
 
-	if collapsedPaths.IsCollapsed(s.GetPath()) {
-		return []string{prefix + COLLAPSED_ARROW + " " + renderLine(s, depth)}
+	if collapsedPaths.IsCollapsed(node.GetPath()) {
+		return []string{prefix + icons.COLLAPSED_DIR_ARROW_ICON + " " + renderLine(node, depth)}
 	}
 
 	arr := []string{}
 	if !isRoot {
-		arr = append(arr, prefix+icons.EXPANDED_DIR_ARROW_ICON+" "+renderLine(s, depth))
+		arr = append(arr, prefix+icons.EXPANDED_DIR_ARROW_ICON+" "+renderLine(node, depth))
 	}
 
 	newPrefix := prefix

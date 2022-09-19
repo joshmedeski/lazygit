@@ -80,7 +80,7 @@ func (gui *Gui) handleCreateRecentReposMenu() error {
 	menuItems := slices.Map(recentRepoPaths, func(path string) *types.MenuItem {
 		branchName, _ := currentBranches.Load(path)
 		if icons.IsIconEnabled() {
-			branchName = icons.BRANCH_ICON + " " + fmt.Sprintf("%v", branchName)
+			branchName = icons.GIT_BRANCH_ICON + " " + fmt.Sprintf("%v", branchName)
 		}
 
 		return &types.MenuItem{
