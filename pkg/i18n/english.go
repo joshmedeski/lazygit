@@ -176,7 +176,7 @@ type TranslationSet struct {
 	ToggleSelectHunk                    string
 	ToggleSelectionForPatch             string
 	EditHunk                            string
-	TogglePanel                         string
+	ToggleStagingPanel                  string
 	ReturnToFilesPanel                  string
 	FastForward                         string
 	Fetching                            string
@@ -259,8 +259,10 @@ type TranslationSet struct {
 	DiscardFileChangesPrompt            string
 	DisabledForGPG                      string
 	CreateRepo                          string
+	BareRepo                            string
 	InitialBranch                       string
 	NoRecentRepositories                string
+	IncorrectNotARepository             string
 	AutoStashTitle                      string
 	AutoStashPrompt                     string
 	StashPrefix                         string
@@ -307,7 +309,7 @@ type TranslationSet struct {
 	PatchOptionsTitle                   string
 	NoPatchError                        string
 	LcEnterFile                         string
-	ExitLineByLineMode                  string
+	ExitCustomPatchBuilder              string
 	EnterUpstream                       string
 	InvalidUpstream                     string
 	ReturnToRemotesList                 string
@@ -503,6 +505,10 @@ type TranslationSet struct {
 	NukeDescription                     string
 	DiscardStagedChangesDescription     string
 	EmptyOutput                         string
+	Patch                               string
+	CustomPatch                         string
+	LcCommitsCopied                     string
+	LcCommitCopied                      string
 	Actions                             Actions
 	Bisect                              Bisect
 }
@@ -566,8 +572,7 @@ type Actions struct {
 	UnstageFile                       string
 	UnstageAllFiles                   string
 	StageAllFiles                     string
-	IgnoreExcludeFile                 string
-	IgnoreFile                        string
+	LcIgnoreExcludeFile               string
 	IgnoreFileErr                     string
 	ExcludeFile                       string
 	ExcludeFileErr                    string
@@ -812,7 +817,7 @@ func EnglishTranslationSet() TranslationSet {
 		ToggleSelectHunk:                    `toggle select hunk`,
 		ToggleSelectionForPatch:             `add/remove line(s) to patch`,
 		EditHunk:                            `edit hunk`,
-		TogglePanel:                         `switch to other panel`,
+		ToggleStagingPanel:                  `switch to other panel (staged/unstaged changes)`,
 		ReturnToFilesPanel:                  `return to files panel`,
 		FastForward:                         `fast-forward this branch from its upstream`,
 		Fetching:                            "fetching and fast-forwarding {{.from}} -> {{.to}} ...",
@@ -896,8 +901,10 @@ func EnglishTranslationSet() TranslationSet {
 		DiscardFileChangesPrompt:            "Are you sure you want to discard this commit's changes to this file? If this file was created in this commit, it will be deleted",
 		DisabledForGPG:                      "Feature not available for users using GPG",
 		CreateRepo:                          "Not in a git repository. Create a new git repository? (y/n): ",
+		BareRepo:                            "You've attempted to open Lazygit in a bare repo but Lazygit does not yet support bare repos. Open most recent repo? (y/n) ",
 		InitialBranch:                       "Branch name? (leave empty for git's default): ",
 		NoRecentRepositories:                "Must open lazygit in a git repository. No valid recent repositories. Exiting.",
+		IncorrectNotARepository:             "The value of 'notARepository' is incorrect. It should be one of 'prompt', 'create', 'skip', or 'quit'.",
 		AutoStashTitle:                      "Autostash?",
 		AutoStashPrompt:                     "You must stash and pop your changes to bring them across. Do this automatically? (enter/esc)",
 		StashPrefix:                         "Auto-stashing changes for ",
@@ -944,7 +951,7 @@ func EnglishTranslationSet() TranslationSet {
 		PatchOptionsTitle:                   "Patch Options",
 		NoPatchError:                        "No patch created yet. To start building a patch, use 'space' on a commit file or enter to add specific lines",
 		LcEnterFile:                         "enter file to add selected lines to the patch (or toggle directory collapsed)",
-		ExitLineByLineMode:                  `exit line-by-line mode`,
+		ExitCustomPatchBuilder:              `exit custom patch builder`,
 		EnterUpstream:                       `Enter upstream as '<remote> <branchname>'`,
 		InvalidUpstream:                     "Invalid upstream. Must be in the format '<remote> <branchname>'",
 		ReturnToRemotesList:                 `Return to remotes list`,
@@ -1140,6 +1147,10 @@ func EnglishTranslationSet() TranslationSet {
 		NukeDescription:                     "If you want to make all the changes in the worktree go away, this is the way to do it. If there are dirty submodule changes this will stash those changes in the submodule(s).",
 		DiscardStagedChangesDescription:     "This will create a new stash entry containing only staged files and then drop it, so that the working tree is left with only unstaged changes",
 		EmptyOutput:                         "<empty output>",
+		Patch:                               "Patch",
+		CustomPatch:                         "Custom patch",
+		LcCommitsCopied:                     "commits copied",
+		LcCommitCopied:                      "commit copied",
 		Actions: Actions{
 			// TODO: combine this with the original keybinding descriptions (those are all in lowercase atm)
 			CheckoutCommit:                    "Checkout commit",
@@ -1186,8 +1197,7 @@ func EnglishTranslationSet() TranslationSet {
 			UnstageFile:                       "Unstage file",
 			UnstageAllFiles:                   "Unstage all files",
 			StageAllFiles:                     "Stage all files",
-			IgnoreExcludeFile:                 "Ignore or Exclude file",
-			IgnoreFile:                        "Ignore or Exclude file",
+			LcIgnoreExcludeFile:               "ignore or exclude file",
 			IgnoreFileErr:                     "Cannot ignore .gitignore",
 			ExcludeFile:                       "Exclude file",
 			ExcludeFileErr:                    "Cannot exclude .git/info/exclude",
