@@ -16,8 +16,8 @@ const (
 	GIT_DIFF_MODIFIED_ICON  = "\uf459" // 
 	GIT_DIFF_REMOVED_ICON   = "\uf458" // 
 	GIT_DIFF_RENAMED_ICON   = "\uf45a" // 
-	GIT_PULL_ICON           = "\uf0ed" // 
-	GIT_PUSH_ICON           = "\uf0ee" // 
+	GIT_PULL_ICON           = "\ueb40" // 
+	GIT_PUSH_ICON           = "\ueb41" // 
 	GIT_MERGE_COMMIT_ICON   = "\ufb2c" // שּׁ
 	GIT_TAG_ICON            = "\uf02b" // 
 )
