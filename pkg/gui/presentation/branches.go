@@ -104,7 +104,7 @@ func BranchStatus(branch *models.Branch, tr *i18n.TranslationSet) string {
 	}
 	if branch.MatchesUpstream() {
 		if icons.IsIconEnabled() {
-			return "\uf0c2 \uf42e" //  
+			return "\uf67f" // 
 		} else {
 			return "✓"
 		}
